@@ -26,8 +26,8 @@ The releases for macOS 11 and older are the original app, without this fork's ch
 <table border="0">
 <tbody>
 <tr>
-<td align="center" valign="top"><a href="https://github.com/fosterbarnes/KeepingYouAwake/releases/latest"><img src="https://raw.githubusercontent.com/fosterbarnes/res/main/btn/macAppArm.svg" width="180" height="auto" alt="macOS Apple Silicon app"/></a></td>
-<td align="center" valign="top"><a href="https://github.com/fosterbarnes/KeepingYouAwake/releases/latest"><img src="https://raw.githubusercontent.com/fosterbarnes/res/main/btn/macAppIntel.svg" width="180" height="auto" alt="macOS Intel app"/></a></td>
+<td align="center" valign="top"><a href="https://github.com/fosterbarnes/KeptAwake/releases/latest"><img src="https://raw.githubusercontent.com/fosterbarnes/res/main/btn/macAppArm.svg" width="180" height="auto" alt="macOS Apple Silicon app"/></a></td>
+<td align="center" valign="top"><a href="https://github.com/fosterbarnes/KeptAwake/releases/latest"><img src="https://raw.githubusercontent.com/fosterbarnes/res/main/btn/macAppIntel.svg" width="180" height="auto" alt="macOS Intel app"/></a></td>
 </tr>
 </tbody>
 </table>

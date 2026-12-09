@@ -6,7 +6,7 @@ if ($Help) { Write-Host '.run.ps1 [-- app args...]   builds Debug and runs it in
 Set-Location -LiteralPath $repoRoot
 # The Debug build shares the installed app's bundle identifier, so only one can run: quit the
 # installed copy first and reopen it afterwards if it was running.
-$installedWasRunning = [bool](Get-Process -Name $projectName, $repoName -ErrorAction SilentlyContinue)
+$installedWasRunning = [bool](Get-Process -Name $projectName, $upstreamName -ErrorAction SilentlyContinue)
 try {
     while ($true) {
         quitApp

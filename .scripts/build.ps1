@@ -10,7 +10,7 @@ $app = buildApp 'Release'
 runNativeCommand codesign @('--verify', '--strict', $app) 'codesign verify'
 Write-Host "Built $app"
 if ($Install) {
-    $wasRunning = [bool](Get-Process -Name $projectName, $repoName -ErrorAction SilentlyContinue)
+    $wasRunning = [bool](Get-Process -Name $projectName, $upstreamName -ErrorAction SilentlyContinue)
     quitApp
     deleteDir $installedApp
     runNativeCommand ditto @($app, $installedApp) 'ditto install'

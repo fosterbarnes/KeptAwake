@@ -6,9 +6,10 @@ $ErrorActionPreference = 'Stop'
 if (-not $IsMacOS) { throw 'These scripts need macOS (xcodebuild, codesign, ditto).' }
 $repoRoot = Split-Path -Path $PSScriptRoot -Parent
 $projectName = 'KeptAwake'
-$repoName = 'KeepingYouAwake'
-$workspace = Join-Path $repoRoot "$repoName.xcworkspace"
-$scheme = $repoName
+# Xcode workspace, scheme and old process name keep upstream's name.
+$upstreamName = 'KeepingYouAwake'
+$workspace = Join-Path $repoRoot "$upstreamName.xcworkspace"
+$scheme = $upstreamName
 $xcconfig = Join-Path $repoRoot 'Configuration.xcconfig'
 $derivedData = Join-Path $repoRoot 'build'
 $buildNotes = Join-Path $repoRoot 'buildNotes.txt'
@@ -19,8 +20,8 @@ $installedApp = "/Applications/$projectName.app"
 # The bundle identifier is upstream's on purpose: settings and the URL scheme carry over.
 $bundleId = 'info.marcel-dierkes.KeepingYouAwake'
 $appPublisher = 'fosterbarnes'
-$appURL = "https://github.com/$appPublisher/$repoName"
-$ghRepo = "$appPublisher/$repoName"
+$appURL = "https://github.com/$appPublisher/$projectName"
+$ghRepo = "$appPublisher/$projectName"
 $versionContents = ([regex]::Match([IO.File]::ReadAllText($xcconfig), '(?m)^MARKETING_VERSION\s*=\s*(\S+)')).Groups[1].Value
 if (-not $versionContents) { throw "MARKETING_VERSION not found in $xcconfig." }
 $tag = "v$versionContents"
@@ -72,7 +73,7 @@ function buildApp {
 function quitApp {
     & osascript -e "quit app id `"$bundleId`"" 2>$null
     foreach ($i in 1..50) {
-        if (-not (Get-Process -Name $projectName, $repoName -ErrorAction SilentlyContinue)) { return }
+        if (-not (Get-Process -Name $projectName, $upstreamName -ErrorAction SilentlyContinue)) { return }
         Start-Sleep -Milliseconds 100
     }
     throw "$projectName did not quit."
