@@ -22,6 +22,8 @@ $bundleId = 'info.marcel-dierkes.KeepingYouAwake'
 $appPublisher = 'fosterbarnes'
 $appURL = "https://github.com/$appPublisher/$projectName"
 $ghRepo = "$appPublisher/$projectName"
+# README download buttons are shared SVGs in fosterbarnes/res/btn.
+$buttonURL = 'https://raw.githubusercontent.com/fosterbarnes/res/main/btn'
 $versionContents = ([regex]::Match([IO.File]::ReadAllText($xcconfig), '(?m)^MARKETING_VERSION\s*=\s*(\S+)')).Groups[1].Value
 if (-not $versionContents) { throw "MARKETING_VERSION not found in $xcconfig." }
 $tag = "v$versionContents"
@@ -141,6 +143,7 @@ function buildAll {
         $zip = Join-Path $publishFolder (buildAssetName)
         runNativeCommand ditto @('-c', '-k', '--keepParent', (appPath 'Release'), $zip) 'ditto zip'
         Write-Host "Packaged $zip"
+        & (Join-Path $PSScriptRoot 'updateReadme.ps1')
     } finally {
         $env:BASE_BUILD_PIPELINE = $previousPipeline
     }

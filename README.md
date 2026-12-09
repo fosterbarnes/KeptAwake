@@ -20,18 +20,13 @@ The releases for macOS 11 and older are the original app, without this fork's ch
 ## Downloads
 
 <!-- Quick Reference -->
-
-### macOS
-
 <table border="0">
 <tbody>
 <tr>
-<td align="center" valign="top"><a href="https://github.com/fosterbarnes/KeptAwake/releases/latest"><img src="https://raw.githubusercontent.com/fosterbarnes/res/main/btn/macAppArm.svg" width="180" height="auto" alt="macOS Apple Silicon app"/></a></td>
-<td align="center" valign="top"><a href="https://github.com/fosterbarnes/KeptAwake/releases/latest"><img src="https://raw.githubusercontent.com/fosterbarnes/res/main/btn/macAppIntel.svg" width="180" height="auto" alt="macOS Intel app"/></a></td>
+<td align="center" valign="top"><a href="https://github.com/fosterbarnes/KeptAwake/releases/download/v1.6.9/KeptAwake_v1.6.9_macos-universal.zip"><img src="https://raw.githubusercontent.com/fosterbarnes/res/main/btn/download.svg" width="180" height="auto" alt="macOS universal app (Apple Silicon and Intel)"/></a></td>
 </tr>
 </tbody>
 </table>
-
 <!-- End Quick Reference -->
 
 The official website, Homebrew cask and upstream releases install the original KeepingYouAwake, without these changes. Installing KeptAwake keeps an existing KeepingYouAwake setup: settings and automation links (`keepingyouawake:///`) carry over.
@@ -44,7 +39,7 @@ Needs Xcode and [PowerShell 7](https://github.com/PowerShell/PowerShell) (`brew 
 |---|---|
 | `.scripts/.run.ps1` | Builds Debug and runs it in place of the installed app. `q` quits, `r` rebuilds and restarts |
 | `.scripts/build.ps1` | Runs the tests and builds Release. `-Install` replaces `/Applications/KeptAwake.app`, `-SkipTests` skips the tests |
-| `.scripts/prePush.ps1` | Tests, builds, and zips the app into `publish/` |
+| `.scripts/prePush.ps1` | Tests, builds, zips the app into `publish/`, and points the README download button at the new zip |
 | `.scripts/push.ps1` | Commits everything with the message from `buildNotes.txt` (or a passed one) and pushes the current branch |
 | `.scripts/pushRelease.ps1` | Tags the current commit and publishes a GitHub release with the zip from `publish/`, titled from `buildNotes.txt` |
 | `.scripts/agentPush.ps1` | Non-interactive `prePush` + `push` for agents, run only when asked to push |
