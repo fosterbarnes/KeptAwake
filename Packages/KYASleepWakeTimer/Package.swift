@@ -14,6 +14,10 @@ let package = Package(
         .package(name: "KYAApplicationSupport", path: "../KYAApplicationSupport")
     ],
     targets: [
-        .target(name: "KYASleepWakeTimer", dependencies: ["KYAApplicationSupport"]),
+        .target(
+            name: "KYASleepWakeTimer",
+            dependencies: ["KYAApplicationSupport"],
+            linkerSettings: [.linkedFramework("IOKit")]
+        ),
     ]
 )

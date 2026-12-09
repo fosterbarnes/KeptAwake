@@ -5,6 +5,12 @@
 ### v1.6.9
 
 - raised minimum deployment target to macOS 12 _(sadly, this is an external requirement by Apple's Xcode developer tools)_
+- renamed this fork to KeptAwake
+	- the bundle identifier, settings and `keepingyouawake:///` URL scheme are unchanged
+- added an advanced setting "Disable the screen saver"
+	- while active, the app periodically declares user activity so the screen saver, and the screen lock that follows it, does not start
+	- has no effect when "Allow the display to sleep" is enabled
+	- can also be enabled using the `defaults` command: `defaults write info.marcel-dierkes.KeepingYouAwake info.marcel-dierkes.KeepingYouAwake.PreventScreenSaver -bool YES`
 
 ### v1.6.8 (2025-09-12)
 

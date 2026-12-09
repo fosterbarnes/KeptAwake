@@ -50,6 +50,10 @@ KYA_GENERATE_BOOL_TEST(shouldAllowDisplaySleep,
                        allowDisplaySleep,
                        KYAUserDefaultsKeyAllowDisplaySleep);
 
+KYA_GENERATE_BOOL_TEST(shouldPreventScreenSaver,
+                       preventScreenSaver,
+                       KYAUserDefaultsKeyPreventScreenSaver);
+
 KYA_GENERATE_BOOL_TEST(isMenuBarIconHighlightDisabled,
                        menuBarIconHighlightDisabled,
                        KYAUserDefaultsKeyMenuBarIconHighlightDisabled);

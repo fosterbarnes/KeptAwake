@@ -8,6 +8,11 @@
 
 #import <KYASleepWakeTimer/KYASleepWakeTimer.h>
 #import <KYACommon/KYACommon.h>
+#import <IOKit/pwr_mgt/IOPMLib.h>
+
+/// How often user activity is declared while the display is kept awake.
+/// Must be shorter than the shortest screen saver delay (1 minute).
+static NSTimeInterval const KYAUserActivityInterval = 30.0;
 
 NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 
@@ -15,6 +20,8 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 @property (copy, nonatomic, readwrite) NSDate *fireDate;
 @property (nonatomic, readwrite) NSTimeInterval scheduledTimeInterval;
 @property (nonatomic) NSTask *caffeinateTask;
+@property (nonatomic, nullable) NSTimer *userActivityTimer;
+@property (nonatomic) IOPMAssertionID userActivityAssertionID;
 @property (nonatomic) os_log_t log;
 @end
 
@@ -123,6 +130,59 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
         [weakSelf terminateWithForce:NO];
     };
     [self didChangeValueForKey:@"scheduled"];
+
+    // caffeinate -d keeps the display on, but the screen saver (and the
+    // lock that follows it) still starts on the user idle timer. Declaring
+    // user activity periodically resets that timer while we are active.
+    if(![defaults kya_shouldAllowDisplaySleep] && [defaults kya_shouldPreventScreenSaver])
+    {
+        [self startDeclaringUserActivity];
+    }
+}
+
+#pragma mark - User Activity
+
+- (void)startDeclaringUserActivity
+{
+    [self stopDeclaringUserActivity];
+    [self declareUserActivity];
+
+    AutoWeak weakSelf = self;
+    self.userActivityTimer = [NSTimer timerWithTimeInterval:KYAUserActivityInterval
+                                                    repeats:YES
+                                                      block:^(NSTimer *timer) {
+        [weakSelf declareUserActivity];
+    }];
+    self.userActivityTimer.tolerance = 5.0;
+    [NSRunLoop.mainRunLoop addTimer:self.userActivityTimer forMode:NSRunLoopCommonModes];
+}
+
+- (void)declareUserActivity
+{
+    IOPMAssertionID assertionID = self.userActivityAssertionID;
+    IOReturn result = IOPMAssertionDeclareUserActivity(CFSTR("KeptAwake"),
+                                                       kIOPMUserActiveLocal,
+                                                       &assertionID);
+    if(result == kIOReturnSuccess)
+    {
+        self.userActivityAssertionID = assertionID;
+    }
+    else
+    {
+        os_log_error(self.log, "Failed to declare user activity: %{public}d", result);
+    }
+}
+
+- (void)stopDeclaringUserActivity
+{
+    [self.userActivityTimer invalidate];
+    self.userActivityTimer = nil;
+
+    if(self.userActivityAssertionID != kIOPMNullAssertionID)
+    {
+        IOPMAssertionRelease(self.userActivityAssertionID);
+        self.userActivityAssertionID = kIOPMNullAssertionID;
+    }
 }
 
 - (void)terminateCaffeinateTask
@@ -135,6 +195,22 @@ NSTimeInterval const KYASleepWakeTimeIntervalIndefinite = 0;
 
 - (void)terminateWithForce:(BOOL)forcedTermination
 {
+    if(NSThread.isMainThread)
+    {
+        [self stopDeclaringUserActivity];
+    }
+    else
+    {
+        AutoWeak weakSelf = self;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            // Don't stop activity for a newer activation started meanwhile.
+            if(!weakSelf.isScheduled)
+            {
+                [weakSelf stopDeclaringUserActivity];
+            }
+        });
+    }
+
     [self willChangeValueForKey:@"scheduled"];
     self.caffeinateTask = nil;
     self.scheduledTimeInterval = KYASleepWakeTimeIntervalIndefinite;

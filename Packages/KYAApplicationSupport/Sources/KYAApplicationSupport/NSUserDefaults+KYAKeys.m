@@ -46,6 +46,10 @@ KYA_GENERATE_BOOL_PROPERTY(shouldAllowDisplaySleep,
                            allowDisplaySleep,
                            AllowDisplaySleep);
 
+KYA_GENERATE_BOOL_PROPERTY(shouldPreventScreenSaver,
+                           preventScreenSaver,
+                           PreventScreenSaver);
+
 KYA_GENERATE_BOOL_PROPERTY(isMenuBarIconHighlightDisabled,
                            menuBarIconHighlightDisabled,
                            MenuBarIconHighlightDisabled);
